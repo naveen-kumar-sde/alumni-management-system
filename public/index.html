@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Alumni Connect Platform – Bridge the gap between alumni and students. Network, mentor, and grow your career with our vibrant community." />
+  <meta name="keywords" content="alumni, students, networking, mentoring, career, connect" />
+  <meta name="author" content="Naveen Kumar" />
+  <title>AlumniConnect – Where Careers Begin</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Feather Icons -->
+  <script src="https://unpkg.com/feather-icons"></script>
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ─── Loader ─────────────────────────────────────────────────────────── -->
+  <div id="loader" class="loader">
+    <div class="loader-ring"></div>
+    <p class="loader-text">Alumni<span>Connect</span></p>
+  </div>
+
+  <!-- ─── Toast Container ──────────────────────────────────────────────────── -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- ─── Navigation ───────────────────────────────────────────────────────── -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo" id="nav-logo-btn">
+        <span class="logo-icon">🎓</span>
+        Alumni<span>Connect</span>
+      </a>
+
+      <div class="nav-links" id="nav-links">
+        <a href="#" class="nav-link active" data-page="home" id="nav-home">Home</a>
+        <a href="#" class="nav-link" data-page="directory" id="nav-directory">Directory</a>
+        <a href="#" class="nav-link" data-page="feed" id="nav-feed">Feed</a>
+        <a href="#" class="nav-link" data-page="connections" id="nav-connections">Network</a>
+      </div>
+
+      <div class="nav-actions">
+        <div id="nav-guest" class="nav-guest">
+          <button class="btn btn-outline" id="btn-login-nav">Login</button>
+          <button class="btn btn-primary" id="btn-register-nav">Join Now</button>
+        </div>
+        <div id="nav-user" class="nav-user hidden">
+          <div class="nav-avatar" id="nav-avatar" title="My Profile">NK</div>
+        </div>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ─── App Container ────────────────────────────────────────────────────── -->
+  <main id="app">
+
+    <!-- ══════════════════════ HOME PAGE ══════════════════════ -->
+    <section id="page-home" class="page active">
+
+      <!-- Hero -->
+      <div class="hero">
+        <div class="hero-bg">
+          <div class="orb orb-1"></div>
+          <div class="orb orb-2"></div>
+          <div class="orb orb-3"></div>
+          <div class="grid-overlay"></div>
+        </div>
+        <div class="hero-content">
+          <div class="hero-badge">🚀 Connecting Futures, Empowering Careers</div>
+          <h1 class="hero-title">
+            Bridge the Gap Between<br/>
+            <span class="gradient-text">Alumni & Students</span>
+          </h1>
+          <p class="hero-subtitle">
+            Join thousands of alumni and students building meaningful professional relationships,
+            sharing opportunities, and growing careers together.
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-primary btn-lg" id="btn-get-started">
+              <i data-feather="users"></i> Get Started Free
+            </button>
+            <button class="btn btn-glass btn-lg" id="btn-explore-directory">
+              <i data-feather="search"></i> Explore Directory
+            </button>
+          </div>
+          <div class="hero-stats" id="hero-stats">
+            <div class="hero-stat">
+              <span class="stat-number" data-target="500">0</span><span>+</span>
+              <span class="stat-label">Alumni</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="hero-stat">
+              <span class="stat-number" data-target="120">0</span><span>+</span>
+              <span class="stat-label">Companies</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="hero-stat">
+              <span class="stat-number" data-target="80">0</span><span>+</span>
+              <span class="stat-label">Mentors</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="hero-stat">
+              <span class="stat-number" data-target="1200">0</span><span>+</span>
+              <span class="stat-label">Connections</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Features -->
+      <div class="section features-section">
+        <div class="section-inner">
+          <div class="section-header">
+            <span class="section-tag">Why AlumniConnect?</span>
+            <h2 class="section-title">Everything You Need to <span class="gradient-text">Succeed</span></h2>
+            <p class="section-subtitle">A complete ecosystem to help students find mentors and alumni stay connected.</p>
+          </div>
+          <div class="features-grid">
+            <div class="feature-card" style="--delay: 0ms">
+              <div class="feature-icon" style="background: linear-gradient(135deg, #6366f1, #8b5cf6)">
+                <i data-feather="users"></i>
+              </div>
+              <h3>Alumni Directory</h3>
+              <p>Search and discover alumni by company, department, graduation year, or skill. Find the right mentor instantly.</p>
+            </div>
+            <div class="feature-card" style="--delay: 100ms">
+              <div class="feature-icon" style="background: linear-gradient(135deg, #ec4899, #f43f5e)">
+                <i data-feather="wifi"></i>
+              </div>
+              <h3>Smart Networking</h3>
+              <p>Send and receive connection requests. Build a professional network that opens doors to opportunities.</p>
+            </div>
+            <div class="feature-card" style="--delay: 200ms">
+              <div class="feature-icon" style="background: linear-gradient(135deg, #10b981, #06b6d4)">
+                <i data-feather="book-open"></i>
+              </div>
+              <h3>Mentoring Hub</h3>
+              <p>Alumni available for mentoring are highlighted. Get career advice, resume reviews, and interview prep.</p>
+            </div>
+            <div class="feature-card" style="--delay: 300ms">
+              <div class="feature-icon" style="background: linear-gradient(135deg, #f59e0b, #ef4444)">
+                <i data-feather="edit-3"></i>
+              </div>
+              <h3>Community Feed</h3>
+              <p>Share opportunities, achievements, and insights. Stay updated with your alumni community's latest news.</p>
+            </div>
+            <div class="feature-card" style="--delay: 400ms">
+              <div class="feature-icon" style="background: linear-gradient(135deg, #3b82f6, #6366f1)">
+                <i data-feather="user-check"></i>
+              </div>
+              <h3>Profile Management</h3>
+              <p>Showcase your journey with a rich profile — skills, experience, LinkedIn, GitHub, and more.</p>
+            </div>
+            <div class="feature-card" style="--delay: 500ms">
+              <div class="feature-icon" style="background: linear-gradient(135deg, #8b5cf6, #ec4899)">
+                <i data-feather="trending-up"></i>
+              </div>
+              <h3>Career Growth</h3>
+              <p>Access industry insights, job referrals, and career guidance from professionals who've been in your shoes.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured Alumni -->
+      <div class="section alumni-preview-section">
+        <div class="section-inner">
+          <div class="section-header">
+            <span class="section-tag">Our Community</span>
+            <h2 class="section-title">Meet Our <span class="gradient-text">Alumni</span></h2>
+            <p class="section-subtitle">A glimpse of the incredible professionals in our network.</p>
+          </div>
+          <div class="alumni-preview-grid" id="featured-alumni"></div>
+          <div class="section-cta">
+            <button class="btn btn-primary btn-lg" id="btn-view-all-alumni">
+              View All Alumni <i data-feather="arrow-right"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CTA Banner -->
+      <div class="cta-banner">
+        <div class="cta-inner">
+          <div class="cta-orbs">
+            <div class="cta-orb"></div>
+            <div class="cta-orb"></div>
+          </div>
+          <h2>Ready to Start Your Journey?</h2>
+          <p>Join AlumniConnect today and take the first step towards building your professional future.</p>
+          <button class="btn btn-white btn-lg" id="btn-cta-join">
+            Join the Community <i data-feather="arrow-right"></i>
+          </button>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ══════════════════════ DIRECTORY PAGE ══════════════════════ -->
+    <section id="page-directory" class="page">
+      <div class="page-header-band">
+        <div class="page-header-inner">
+          <h1>Alumni <span class="gradient-text">Directory</span></h1>
+          <p>Find and connect with alumni across industries and departments.</p>
+        </div>
+      </div>
+
+      <div class="directory-container">
+        <!-- Filters Sidebar -->
+        <aside class="filters-sidebar" id="filters-sidebar">
+          <div class="filters-header">
+            <h3><i data-feather="sliders"></i> Filters</h3>
+            <button class="btn-text" id="btn-clear-filters">Clear All</button>
+          </div>
+
+          <div class="filter-group">
+            <label class="filter-label">Search</label>
+            <div class="search-input-wrap">
+              <i data-feather="search"></i>
+              <input type="text" id="filter-search" class="filter-input" placeholder="Name, company, skill..." />
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <label class="filter-label">Department</label>
+            <select id="filter-department" class="filter-select">
+              <option value="">All Departments</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label class="filter-label">Graduation Year</label>
+            <select id="filter-year" class="filter-select">
+              <option value="">All Years</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label class="filter-label">Availability</label>
+            <label class="filter-checkbox">
+              <input type="checkbox" id="filter-mentoring" />
+              <span class="checkmark"></span>
+              Available for Mentoring
+            </label>
+          </div>
+
+          <button class="btn btn-primary w-full" id="btn-apply-filters">Apply Filters</button>
+        </aside>
+
+        <!-- Alumni Grid -->
+        <div class="directory-main">
+          <div class="directory-topbar">
+            <span class="result-count" id="result-count">Loading...</span>
+            <button class="btn-icon" id="btn-toggle-filters" title="Toggle Filters">
+              <i data-feather="sliders"></i>
+            </button>
+          </div>
+          <div class="alumni-grid" id="alumni-grid">
+            <div class="loading-spinner"><div class="spinner"></div><p>Loading alumni...</p></div>
+          </div>
+          <div class="pagination" id="pagination"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════ FEED PAGE ══════════════════════ -->
+    <section id="page-feed" class="page">
+      <div class="page-header-band">
+        <div class="page-header-inner">
+          <h1>Community <span class="gradient-text">Feed</span></h1>
+          <p>Stay connected with the latest from your alumni community.</p>
+        </div>
+      </div>
+
+      <div class="feed-container">
+        <!-- Create Post -->
+        <div class="create-post-card" id="create-post-section">
+          <div class="create-post-top">
+            <div class="post-avatar" id="post-avatar">?</div>
+            <textarea id="post-content" class="post-textarea" placeholder="Share something with the community..."></textarea>
+          </div>
+          <div class="create-post-actions">
+            <div class="post-char-count"><span id="char-count">0</span>/500</div>
+            <button class="btn btn-primary" id="btn-submit-post">
+              <i data-feather="send"></i> Post
+            </button>
+          </div>
+        </div>
+
+        <!-- Feed Posts -->
+        <div id="feed-posts">
+          <div class="loading-spinner"><div class="spinner"></div><p>Loading feed...</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════ CONNECTIONS PAGE ══════════════════════ -->
+    <section id="page-connections" class="page">
+      <div class="page-header-band">
+        <div class="page-header-inner">
+          <h1>My <span class="gradient-text">Network</span></h1>
+          <p>Manage your connections and grow your professional network.</p>
+        </div>
+      </div>
+
+      <div class="connections-container">
+        <div class="connections-tabs">
+          <button class="tab-btn active" data-tab="all">All Connections</button>
+          <button class="tab-btn" data-tab="pending">Pending <span class="badge" id="pending-badge">0</span></button>
+          <button class="tab-btn" data-tab="sent">Sent Requests</button>
+        </div>
+        <div id="connections-list">
+          <div class="loading-spinner"><div class="spinner"></div><p>Loading connections...</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════ PROFILE PAGE ══════════════════════ -->
+    <section id="page-profile" class="page">
+      <div class="profile-hero">
+        <div class="profile-cover"></div>
+        <div class="profile-info">
+          <div class="profile-avatar-lg" id="profile-avatar-lg">NK</div>
+          <div class="profile-meta">
+            <h1 id="profile-name">Loading...</h1>
+            <p id="profile-title" class="profile-subtitle"></p>
+            <p id="profile-location" class="profile-location"></p>
+          </div>
+          <div class="profile-actions">
+            <button class="btn btn-outline" id="btn-edit-profile">
+              <i data-feather="edit-2"></i> Edit Profile
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="profile-body">
+        <div class="profile-main">
+          <!-- About -->
+          <div class="profile-card" id="profile-about-section">
+            <h3 class="profile-card-title">About</h3>
+            <p id="profile-bio" class="profile-bio-text"></p>
+          </div>
+
+          <!-- Skills -->
+          <div class="profile-card" id="profile-skills-section">
+            <h3 class="profile-card-title">Skills</h3>
+            <div id="profile-skills" class="skills-tags"></div>
+          </div>
+        </div>
+
+        <div class="profile-sidebar">
+          <!-- Info Card -->
+          <div class="profile-card">
+            <h3 class="profile-card-title">Details</h3>
+            <ul class="profile-details-list" id="profile-details-list"></ul>
+          </div>
+
+          <!-- Links -->
+          <div class="profile-card" id="profile-links-section">
+            <h3 class="profile-card-title">Links</h3>
+            <div id="profile-links" class="profile-links"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ─── Auth Modal ────────────────────────────────────────────────────────── -->
+  <div class="modal-overlay" id="auth-modal">
+    <div class="modal auth-modal-inner">
+      <button class="modal-close" id="btn-close-auth"><i data-feather="x"></i></button>
+
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tab-login">Login</button>
+        <button class="auth-tab" id="tab-register">Register</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="login-form" class="auth-form">
+        <div class="auth-header">
+          <h2>Welcome Back 👋</h2>
+          <p>Sign in to your account</p>
+        </div>
+        <div class="form-group">
+          <label for="login-email">Email Address</label>
+          <div class="input-wrap"><i data-feather="mail"></i>
+            <input type="email" id="login-email" placeholder="your@email.com" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <div class="input-wrap"><i data-feather="lock"></i>
+            <input type="password" id="login-password" placeholder="Your password" required />
+          </div>
+        </div>
+        <div class="form-hint">
+          Demo: <strong>naveen@example.com</strong> / <strong>password123</strong>
+        </div>
+        <button type="submit" class="btn btn-primary w-full" id="btn-login-submit">
+          <i data-feather="log-in"></i> Sign In
+        </button>
+      </form>
+
+      <!-- Register Form -->
+      <form id="register-form" class="auth-form hidden">
+        <div class="auth-header">
+          <h2>Create Account ✨</h2>
+          <p>Join the alumni community</p>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="reg-name">Full Name</label>
+            <div class="input-wrap"><i data-feather="user"></i>
+              <input type="text" id="reg-name" placeholder="John Doe" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="reg-role">I am a</label>
+            <div class="input-wrap"><i data-feather="briefcase"></i>
+              <select id="reg-role" required>
+                <option value="student">Student</option>
+                <option value="alumni">Alumni</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="reg-email">Email Address</label>
+          <div class="input-wrap"><i data-feather="mail"></i>
+            <input type="email" id="reg-email" placeholder="your@email.com" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="reg-dept">Department</label>
+            <div class="input-wrap"><i data-feather="book"></i>
+              <input type="text" id="reg-dept" placeholder="e.g. Computer Science" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="reg-year">Graduation Year</label>
+            <div class="input-wrap"><i data-feather="calendar"></i>
+              <input type="number" id="reg-year" placeholder="e.g. 2024" min="2000" max="2030" />
+            </div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="reg-password">Password</label>
+          <div class="input-wrap"><i data-feather="lock"></i>
+            <input type="password" id="reg-password" placeholder="Min 6 characters" required minlength="6" />
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary w-full" id="btn-register-submit">
+          <i data-feather="user-plus"></i> Create Account
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ─── Edit Profile Modal ────────────────────────────────────────────────── -->
+  <div class="modal-overlay" id="edit-profile-modal">
+    <div class="modal edit-modal-inner">
+      <div class="modal-header">
+        <h2>Edit Profile</h2>
+        <button class="modal-close" id="btn-close-edit"><i data-feather="x"></i></button>
+      </div>
+      <form id="edit-profile-form" class="edit-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Full Name</label>
+            <div class="input-wrap"><i data-feather="user"></i>
+              <input type="text" id="edit-name" placeholder="Full Name" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Job Title</label>
+            <div class="input-wrap"><i data-feather="briefcase"></i>
+              <input type="text" id="edit-jobtitle" placeholder="e.g. Software Engineer" />
+            </div>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Company</label>
+            <div class="input-wrap"><i data-feather="building"></i>
+              <input type="text" id="edit-company" placeholder="e.g. Google" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Location</label>
+            <div class="input-wrap"><i data-feather="map-pin"></i>
+              <input type="text" id="edit-location" placeholder="e.g. Bangalore, India" />
+            </div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Bio</label>
+          <textarea id="edit-bio" class="form-textarea" placeholder="Tell your story..." rows="3"></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Department</label>
+            <div class="input-wrap"><i data-feather="book"></i>
+              <input type="text" id="edit-dept" placeholder="e.g. Computer Science" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Graduation Year</label>
+            <div class="input-wrap"><i data-feather="calendar"></i>
+              <input type="number" id="edit-year" placeholder="e.g. 2022" />
+            </div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Skills (comma separated)</label>
+          <div class="input-wrap"><i data-feather="tag"></i>
+            <input type="text" id="edit-skills" placeholder="e.g. JavaScript, React, Node.js" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>LinkedIn URL</label>
+            <div class="input-wrap"><i data-feather="linkedin"></i>
+              <input type="url" id="edit-linkedin" placeholder="https://linkedin.com/in/..." />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>GitHub URL</label>
+            <div class="input-wrap"><i data-feather="github"></i>
+              <input type="url" id="edit-github" placeholder="https://github.com/..." />
+            </div>
+          </div>
+        </div>
+        <label class="filter-checkbox">
+          <input type="checkbox" id="edit-mentoring" />
+          <span class="checkmark"></span>
+          Available for Mentoring
+        </label>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" id="btn-cancel-edit">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ─── Alumni Profile Modal ──────────────────────────────────────────────── -->
+  <div class="modal-overlay" id="alumni-profile-modal">
+    <div class="modal alumni-modal-inner">
+      <button class="modal-close" id="btn-close-alumni-modal"><i data-feather="x"></i></button>
+      <div id="alumni-modal-content"></div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/directory.js"></script>
+  <script src="js/feed.js"></script>
+  <script src="js/connections.js"></script>
+  <script src="js/profile.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
