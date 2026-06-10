@@ -45,10 +45,10 @@ router.get('/', (req, res) => {
   if (search) {
     const q = search.toLowerCase();
     users = users.filter(u =>
-      u.name.toLowerCase().includes(q) ||
-      u.company.toLowerCase().includes(q) ||
-      u.jobTitle.toLowerCase().includes(q) ||
-      u.department.toLowerCase().includes(q) ||
+      (u.name || '').toLowerCase().includes(q) ||
+      (u.company || '').toLowerCase().includes(q) ||
+      (u.jobTitle || '').toLowerCase().includes(q) ||
+      (u.department || '').toLowerCase().includes(q) ||
       (u.skills && u.skills.some(s => s.toLowerCase().includes(q)))
     );
   }

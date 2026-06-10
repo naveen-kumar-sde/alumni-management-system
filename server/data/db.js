@@ -7,7 +7,8 @@ const db = {
   users: [],
   connections: [],
   posts: [],
-  messages: []
+  messages: [],
+  ready: false   // flag: true once seed data is loaded
 };
 
 // ─── Seed Demo Data ───────────────────────────────────────────────────────────
@@ -180,8 +181,13 @@ async function seedData() {
   db.connections = [
     { id: 'conn-001', fromId: 'user-006', toId: 'user-001', status: 'pending', createdAt: new Date().toISOString() }
   ];
+
+  db.ready = true;
+  console.log('✅ Seed data loaded — 6 users, 3 posts, 1 connection');
 }
 
-seedData();
+// Export db immediately; seeding runs in background.
+// Routes that need data will find it ready within milliseconds.
+seedData().catch(err => console.error('❌ Seed error:', err));
 
 module.exports = db;

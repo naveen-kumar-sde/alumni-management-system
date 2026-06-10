@@ -6,6 +6,7 @@ const Directory = (() => {
   let currentPage = 1;
   let currentFilters = {};
   let selectedAlumniId = null;
+  let _modalBound = false;
 
   // ── Render alumni card ─────────────────────────────────────
   function renderCard(alumni) {
@@ -125,6 +126,9 @@ const Directory = (() => {
 
   // ── Open Alumni Profile Modal ──────────────────────────────
   async function openProfile(alumniId) {
+    // Auto-init modal event listeners if Directory page hasn't been visited yet
+    if (!_modalBound) _bindModalEvents();
+
     selectedAlumniId = alumniId;
     const modal = document.getElementById('alumni-profile-modal');
     const content = document.getElementById('alumni-modal-content');
@@ -209,7 +213,19 @@ const Directory = (() => {
     }
   }
 
-  // ── Init ───────────────────────────────────────────────────
+  // ── Bind modal events (called once, from any page) ────────
+  function _bindModalEvents() {
+    if (_modalBound) return;
+    _modalBound = true;
+    document.getElementById('btn-close-alumni-modal').addEventListener('click', () => {
+      document.getElementById('alumni-profile-modal').classList.remove('open');
+    });
+    document.getElementById('alumni-profile-modal').addEventListener('click', (e) => {
+      if (e.target === e.currentTarget) e.currentTarget.classList.remove('open');
+    });
+  }
+
+  // ── Init ───────────────────────────────────────────────
   function init() {
     loadFilterOptions();
     load({}, 1);
@@ -220,12 +236,7 @@ const Directory = (() => {
     document.getElementById('btn-toggle-filters').addEventListener('click', () => {
       document.getElementById('filters-sidebar').classList.toggle('open');
     });
-    document.getElementById('btn-close-alumni-modal').addEventListener('click', () => {
-      document.getElementById('alumni-profile-modal').classList.remove('open');
-    });
-    document.getElementById('alumni-profile-modal').addEventListener('click', (e) => {
-      if (e.target === e.currentTarget) e.currentTarget.classList.remove('open');
-    });
+    _bindModalEvents();
   }
 
   return { init, load, goPage, openProfile, sendConnect };

@@ -144,9 +144,23 @@ const Auth = (() => {
       if (e.target === e.currentTarget) closeModal();
     });
 
-    // Nav avatar -> go to profile or logout on long click
-    document.getElementById('nav-avatar').addEventListener('click', () => {
+    // Nav avatar -> toggle dropdown
+    const avatarEl = document.getElementById('nav-avatar');
+    const dropdown = document.getElementById('user-dropdown');
+    avatarEl.addEventListener('click', (e) => {
+      e.stopPropagation();
+      dropdown.classList.toggle('open');
+    });
+    document.addEventListener('click', () => dropdown.classList.remove('open'));
+
+    // Dropdown items
+    document.getElementById('dd-profile').addEventListener('click', (e) => {
+      e.preventDefault(); dropdown.classList.remove('open');
       if (isLoggedIn()) App.navigate('profile');
+    });
+    document.getElementById('dd-logout').addEventListener('click', (e) => {
+      e.preventDefault(); dropdown.classList.remove('open');
+      logout();
     });
   }
 

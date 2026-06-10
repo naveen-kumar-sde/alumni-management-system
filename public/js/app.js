@@ -178,6 +178,21 @@ document.addEventListener('DOMContentLoaded', async () => {
   App.init();
   Profile.init();
   Connections.init();
+  // Bind alumni profile modal events immediately so openProfile()
+  // works from Feed and Connections pages even before Directory is visited
+  Directory.init && (() => {
+    // Only bind modal, not the full directory load
+    const closeBtn = document.getElementById('btn-close-alumni-modal');
+    if (closeBtn && !closeBtn._bound) {
+      closeBtn._bound = true;
+      closeBtn.addEventListener('click', () =>
+        document.getElementById('alumni-profile-modal').classList.remove('open')
+      );
+      document.getElementById('alumni-profile-modal').addEventListener('click', (e) => {
+        if (e.target === e.currentTarget) e.currentTarget.classList.remove('open');
+      });
+    }
+  })();
 
   // Verify auth
   await Auth.init();
