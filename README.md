@@ -196,9 +196,7 @@ Use these pre-seeded accounts to explore the platform:
 **Naveen Kumar**
 - GitHub: [@naveen-kumar-sde](https://github.com/naveen-kumar-sde)
 
-## 📄 License
 
-This project is licensed under the MIT License.
 
 ---
 
