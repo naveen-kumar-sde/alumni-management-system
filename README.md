@@ -2,6 +2,10 @@
 
 A full-stack web platform built with Node.js, Express, HTML, CSS, and JavaScript to facilitate networking and mentoring between alumni and students.
 
+## Live Demo
+
+[View Live Application](https://alumni-management-system-xd40.onrender.com)
+
 ## 🚀 Features
 
 - **🔐 User Authentication** – JWT-based login & registration for alumni and students
@@ -194,7 +198,8 @@ Use these pre-seeded accounts to explore the platform:
 ## 👤 Author
 
 **Naveen Kumar**
-- GitHub: [@naveen-kumar-sde](https://github.com/naveen-kumar-sde)
+- GitHub: [@naveen-kumar-sde](https://github.com/naveen-kumar-sde)..
+
 
 
 
